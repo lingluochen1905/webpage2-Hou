@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>路边两条，永远的家</title>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink: #FFB6C1;
+            --pink-light: #FFF0F5;
+            --pink-dark: #FF85A2;
+            --yellow: #FFF3CD;
+            --orange: #FFD1A9;
+            --white: #FFFEF9;
+            --brown: #8B6F5E;
+            --text: #5D4E37;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #FFF0F5 0%, #FFE4E1 25%, #FFF3CD 50%, #FFD1A9 75%, #FFF0F5 100%);
+            background-size: 400% 400%;
+            animation: gradientShift 12s ease infinite;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Noto Sans SC', 'ZCOOL KuaiLe', 'Microsoft YaHei', sans-serif;
+            overflow-x: hidden;
+            cursor: default;
+            position: relative;
+        }
+
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            50%  { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* 浮动装饰 — 爪印 */
+        .paw-print {
+            position: absolute;
+            font-size: 2.5rem;
+            opacity: 0.15;
+            pointer-events: none;
+            animation: floatPaw 8s ease-in-out infinite;
+            user-select: none;
+        }
+        .paw-print:nth-child(1)  { top: 8%;  left: 10%;  animation-delay: 0s;   font-size: 3rem; }
+        .paw-print:nth-child(2)  { top: 15%; right: 12%; animation-delay: 1.5s; font-size: 2rem; }
+        .paw-print:nth-child(3)  { bottom: 18%; left: 8%;  animation-delay: 3s;   font-size: 2.8rem; }
+        .paw-print:nth-child(4)  { bottom: 12%; right: 15%; animation-delay: 4.5s; font-size: 2.2rem; }
+        .paw-print:nth-child(5)  { top: 45%; left: 5%;   animation-delay: 2s;   font-size: 1.8rem; }
+        .paw-print:nth-child(6)  { top: 50%; right: 8%;  animation-delay: 5s;   font-size: 2.5rem; }
+        .paw-print:nth-child(7)  { top: 75%; left: 20%;  animation-delay: 6s;   font-size: 2rem; }
+        .paw-print:nth-child(8)  { top: 80%; right: 22%; animation-delay: 3.5s; font-size: 1.6rem; }
+
+        @keyframes floatPaw {
+            0%, 100% { transform: translateY(0) rotate(0deg) scale(1); }
+            25%      { transform: translateY(-25px) rotate(8deg) scale(1.1); }
+            50%      { transform: translateY(-10px) rotate(-5deg) scale(0.95); }
+            75%      { transform: translateY(-30px) rotate(3deg) scale(1.05); }
+        }
+
+        /* 飘落的爱心 */
+        .floating-heart {
+            position: absolute;
+            pointer-events: none;
+            user-select: none;
+            animation: heartFall linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes heartFall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* 主卡片 */
+        .main-card {
+            position: relative;
+            z-index: 10;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 60px 50px 50px;
+            box-shadow:
+                0 20px 60px rgba(255, 133, 162, 0.25),
+                0 0 0 3px rgba(255, 182, 193, 0.4),
+                inset 0 0 40px rgba(255, 240, 245, 0.5);
+            text-align: center;
+            max-width: 600px;
+            width: 90%;
+            animation: cardBounce 3s ease-in-out infinite;
+            border: 4px dashed var(--pink);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .main-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow:
+                0 30px 80px rgba(255, 133, 162, 0.35),
+                0 0 0 3px rgba(255, 133, 162, 0.6),
+                inset 0 0 40px rgba(255, 240, 245, 0.5);
+        }
+
+        @keyframes cardBounce {
+            0%, 100% { transform: translateY(0); }
+            50%      { transform: translateY(-12px); }
+        }
+
+        /* 骨头装饰条 */
+        .bone-decorate {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            font-size: 2rem;
+            animation: boneWiggle 2s ease-in-out infinite;
+        }
+
+        @keyframes boneWiggle {
+            0%, 100% { transform: rotate(0deg); }
+            25%      { transform: rotate(5deg); }
+            75%      { transform: rotate(-5deg); }
+        }
+
+        /* 狗耳朵 */
+        .ears {
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 120px;
+        }
+        .ear {
+            width: 50px;
+            height: 65px;
+            background: var(--brown);
+            border-radius: 50% 50% 20% 20%;
+            position: relative;
+            animation: earFlop 3s ease-in-out infinite;
+        }
+        .ear::after {
+            content: '';
+            position: absolute;
+            inset: 8px 8px 12px 8px;
+            background: #D4A89C;
+            border-radius: 50% 50% 20% 20%;
+        }
+        .ear.left  { animation-delay: 0s;   transform-origin: bottom right; }
+        .ear.right { animation-delay: 0.3s; transform-origin: bottom left; }
+
+        @keyframes earFlop {
+            0%, 100% { transform: rotate(0deg); }
+            30%      { transform: rotate(-8deg); }
+            60%      { transform: rotate(5deg); }
+            80%      { transform: rotate(-3deg); }
+        }
+
+        /* 标题文字 */
+        .title {
+            font-family: 'ZCOOL KuaiLe', 'Noto Sans SC', 'Microsoft YaHei', cursive;
+            font-size: 3.2rem;
+            color: var(--pink-dark);
+            text-shadow:
+                3px 3px 0px rgba(255, 182, 193, 0.5),
+                0 0 30px rgba(255, 133, 162, 0.3);
+            letter-spacing: 4px;
+            line-height: 1.4;
+            animation: titleGlow 2.5s ease-in-out infinite;
+            margin: 10px 0;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { text-shadow: 3px 3px 0px rgba(255, 182, 193, 0.5), 0 0 30px rgba(255, 133, 162, 0.3); }
+            50%      { text-shadow: 3px 3px 0px rgba(255, 182, 193, 0.5), 0 0 50px rgba(255, 133, 162, 0.6), 0 0 80px rgba(255, 182, 193, 0.4); }
+        }
+
+        /* 爱心分隔线 */
+        .heart-divider {
+            margin: 20px 0;
+            font-size: 1.8rem;
+            letter-spacing: 8px;
+            animation: heartPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartPulse {
+            0%, 100% { transform: scale(1); }
+            50%      { transform: scale(1.15); }
+        }
+
+        /* 小标题 */
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--brown);
+            margin-top: 10px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            opacity: 0.8;
+        }
+
+        /* 小房子图标 */
+        .house-icon {
+            font-size: 4rem;
+            display: block;
+            animation: houseBounce 2s ease-in-out infinite;
+            margin-top: 10px;
+        }
+
+        @keyframes houseBounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            40%      { transform: translateY(-15px) scale(1.08); }
+            60%      { transform: translateY(-5px) scale(0.98); }
+        }
+
+        /* 底部星星 */
+        .stars-row {
+            margin-top: 25px;
+            font-size: 1.5rem;
+            letter-spacing: 6px;
+            animation: starTwinkle 1s ease-in-out infinite;
+        }
+
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.6; }
+            50%      { opacity: 1; }
+        }
+
+        /* 响应式 */
+        @media (max-width: 500px) {
+            .title {
+                font-size: 2rem;
+                letter-spacing: 2px;
+            }
+            .main-card {
+                padding: 40px 25px 35px;
+                border-radius: 30px;
+            }
+            .ears { gap: 80px; top: -35px; }
+            .ear { width: 38px; height: 50px; }
+            .subtitle { font-size: 1rem; }
+            .paw-print { font-size: 1.5rem !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 浮动爪印 -->
+    <span class="paw-print">🐾</span>
+    <span class="paw-print">🐾</span>
+    <span class="paw-print">🐾</span>
+    <span class="paw-print">🐾</span>
+    <span class="paw-print">🐾</span>
+    <span class="paw-print">🐾</span>
+    <span class="paw-print">🐾</span>
+    <span class="paw-print">🐾</span>
+
+    <!-- 飘落爱心容器 -->
+    <div id="hearts-container"></div>
+
+    <!-- 主卡片 -->
+    <div class="main-card">
+        <!-- 狗狗耳朵 -->
+        <div class="ears">
+            <div class="ear left"></div>
+            <div class="ear right"></div>
+        </div>
+
+        <!-- 骨头装饰 -->
+        <div class="bone-decorate">
+            <span>🦴</span>
+            <span>🐶</span>
+            <span>🦴</span>
+        </div>
+
+        <!-- 主标题 -->
+        <h1 class="title">路边两条<br>永远的家</h1>
+
+        <!-- 爱心分隔 -->
+        <div class="heart-divider">💕 🐕 🐕 💕</div>
+
+        <!-- 副标题 -->
+        <p class="subtitle">从此不再流浪，有你有我有温暖</p>
+
+        <!-- 小房子 -->
+        <span class="house-icon">🏠</span>
+
+        <!-- 星星 -->
+        <div class="stars-row">✨ ⭐ ✨ ⭐ ✨</div>
+    </div>
+
+    <script>
+        // 飘落爱心
+        const heartsContainer = document.getElementById('hearts-container');
+        const heartEmojis = ['💖', '💗', '💝', '💕', '🩷', '💓', '🐾', '🌸'];
+
+        function createFloatingHeart() {
+            const heart = document.createElement('span');
+            heart.classList.add('floating-heart');
+            heart.textContent = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 1.8 + 1.2) + 'rem';
+            heart.style.animationDuration = (Math.random() * 8 + 10) + 's';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            heartsContainer.appendChild(heart);
+
+            // 动画结束后移除
+            const duration = parseFloat(heart.style.animationDuration) + parseFloat(heart.style.animationDelay);
+            setTimeout(() => {
+                heart.remove();
+            }, duration * 1000 + 500);
+        }
+
+        // 初始生成一批爱心
+        for (let i = 0; i < 8; i++) {
+            setTimeout(createFloatingHeart, i * 600);
+        }
+
+        // 持续生成
+        setInterval(createFloatingHeart, 2000);
+
+        // 鼠标点击产生爱心爆炸
+        document.addEventListener('click', function(e) {
+            const count = 6;
+            for (let i = 0; i < count; i++) {
+                const spark = document.createElement('span');
+                spark.textContent = heartEmojis[Math.floor(Math.random() * 4)];
+                spark.style.cssText = `
+                    position: fixed;
+                    left: ${e.clientX}px;
+                    top: ${e.clientY}px;
+                    font-size: ${Math.random() * 2 + 1}rem;
+                    pointer-events: none;
+                    z-index: 999;
+                    transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                    opacity: 1;
+                    transform: translate(0, 0) scale(1);
+                `;
+                document.body.appendChild(spark);
+
+                requestAnimationFrame(() => {
+                    spark.style.transform = `translate(${(Math.random() - 0.5) * 150}px, ${(Math.random() - 0.5) * 150 - 80}px) scale(0)`;
+                    spark.style.opacity = '0';
+                });
+
+                setTimeout(() => spark.remove(), 1100);
+            }
+        });
+    </script>
+</body>
+</html>
